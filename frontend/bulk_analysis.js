@@ -1,7 +1,11 @@
 // Global variables
 let uploadedUrls = [];
 let bulkResults = [];
-
+// ✅ ADD THIS:
+const API_BASE_URL =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : 'https://ad-analyzer-g1au.onrender.com';
 // DOM elements
 const uploadArea = document.getElementById('uploadArea');
 const fileInput = document.getElementById('fileInput');
@@ -24,7 +28,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Load countries
 async function loadCountries() {
     try {
-        const response = await fetch('/api/options');
+        const response = await fetch(`${API_BASE_URL}/api/options`);
         const data = await response.json();
         
         const countrySelect = document.getElementById('bulkCountry');
@@ -112,7 +116,7 @@ async function handleFile(file) {
         const formData = new FormData();
         formData.append('file', file);
         
-        const response = await fetch('/api/upload/file', {
+        const response = await fetch(`${API_BASE_URL}/api/upload/file`, {
             method: 'POST',
             body: formData
         });
@@ -192,7 +196,7 @@ async function startBulkAnalysis() {
     };
     
     try {
-        const response = await fetch('/api/analyze/bulk', {
+        const response = await fetch(`${API_BASE_URL}/api/analyze/bulk`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
