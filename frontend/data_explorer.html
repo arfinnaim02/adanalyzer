@@ -7,7 +7,8 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css">
-    <link rel="stylesheet" href="static/data_explorer.css?v=12">
+    <!-- same path, only version bump if you want to bust cache -->
+    <link rel="stylesheet" href="static/data_explorer.css?v=13">
 </head>
 <body class="data-explorer light-mode">
     <div class="explorer-container">
@@ -45,6 +46,7 @@
                         Reset
                     </button>
 
+                    <!-- kept EXACTLY as you had it: no functionality change -->
                     <button type="button" class="btn-icon" id="themToggleBtn" title="Toggle dark/light mode">
                         <i class="fas fa-moon"></i>
                     </button>
@@ -69,6 +71,7 @@
 
     <!-- Scripts -->
     <script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
-    <script src="static/data_explorer.js?v=4"></script>
+    <!-- same path, optional version bump -->
+    <script src="static/data_explorer.js?v=5"></script>
 </body>
 </html>
