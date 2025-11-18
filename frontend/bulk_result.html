@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - Facebook Ad Analyzer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=3">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Ad Analyzer</span>
+                    </div>
+                    <nav class="nav">
+                        <a href="/" class="nav-link">Single Analysis</a>
+                        <a href="/static/bulk_analysis.html" class="nav-link">Bulk Analysis</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Back Button -->
+                <div style="margin-bottom: 1rem;">
+                    <button onclick="window.close()" class="btn" style="background: #6b7280;">
+                        <i class="fas fa-arrow-left"></i>
+                        Close Window
+                    </button>
+                </div>
+
+                <!-- Results Section -->
+                <section id="resultsSection" class="results-section">
+                    <!-- Summary Cards -->
+                    <div class="summary-grid">
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fab fa-facebook-f"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="pageName">-</div>
+                                <div class="summary-label">Page Name</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="pageLikes">0</div>
+                                <div class="summary-label">Page Likes</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon">
+                                <i class="fas fa-ad"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="totalAds">0</div>
+                                <div class="summary-label">Total Ads</div>
+                            </div>
+                        </div>
+
+                        <div class="summary-card">
+                            <div class="summary-icon active">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="summary-content">
+                                <div class="summary-value" id="activeAds">0</div>
+                                <div class="summary-label">Active Ads</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="charts-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Ad Type Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="adTypeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h3 class="card-title">Platform Distribution</h3>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="platformChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Preview Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-table"></i>
+                                Data Preview
+                            </h3>
+                            <p class="card-subtitle">Preview of extracted ad data</p>
+                        </div>
+                        <div class="table-container">
+                            <div class="table-info">
+                                <span id="tableInfo">Loading...</span>
+                            </div>
+                            <div class="table-wrapper">
+                                <table class="data-table" id="dataTable">
+                                    <thead id="tableHeader"></thead>
+                                    <tbody id="tableBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="preview-actions" style="padding: 1rem; text-align: right;">
+                                <button type="button" class="btn btn-primary" id="openExplorerBtn">
+                                    <i class="fas fa-expand"></i>
+                                    Open Data Explorer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data Export Section -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-download"></i>
+                                Export Data
+                            </h3>
+                            <p class="card-subtitle">Select columns to include in your Excel export</p>
+                        </div>
+                        
+                        <div class="export-section">
+                            <div class="column-selector">
+                                <div class="selector-header">
+                                    <button type="button" class="btn btn-secondary btn-sm" id="selectAllBtn">
+                                        <i class="fas fa-check-double"></i>
+                                        Select All
+                                    </button>
+                                    <button type="button" class="btn btn-secondary btn-sm" id="deselectAllBtn">
+                                        <i class="fas fa-times"></i>
+                                        Deselect All
+                                    </button>
+                                </div>
+                                <div id="columnList" class="column-list">
+                                    <!-- Columns will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="export-actions">
+                                <button type="button" class="btn btn-success" id="exportExcelBtn">
+                                    <i class="fas fa-file-excel"></i>
+                                    Export to Excel
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+                                    <i class="fas fa-file-csv"></i>
+                                    Export to CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- JSON Data Viewer -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-code"></i>
+                                Raw Data (JSON)
+                            </h3>
+                            <button type="button" class="btn btn-secondary btn-sm" id="copyJsonBtn">
+                                <i class="fas fa-copy"></i>
+                                Copy JSON
+                            </button>
+                        </div>
+                        <div class="json-viewer">
+                            <pre id="jsonData"></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="/static/bulk_result.js?v=6"></script>
+</body>
+</html>

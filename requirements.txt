@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+aiohttp
+aiofiles
+pydantic
+python-multipart
+jinja2
+openpyxl
+pandas

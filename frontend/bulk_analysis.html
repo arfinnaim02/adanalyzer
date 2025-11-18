@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Analysis - Facebook Ad Analyzer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=3">
+    <style>
+        .upload-section {
+            margin: 2rem 0;
+        }
+        
+        .upload-area {
+            border: 2px dashed #4f46e5;
+            border-radius: 12px;
+            padding: 3rem;
+            text-align: center;
+            background: #f8f9ff;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-area:hover {
+            background: #f0f2ff;
+            border-color: #6366f1;
+        }
+        
+        .upload-area.dragover {
+            background: #e0e7ff;
+            border-color: #4338ca;
+        }
+        
+        .upload-icon {
+            font-size: 3rem;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+        }
+        
+        .url-list {
+            margin-top: 2rem;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .url-item {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .url-item:last-child {
+            border-bottom: none;
+        }
+        
+        .remove-url-btn {
+            color: #ef4444;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+        }
+        
+        .remove-url-btn:hover {
+            background: #fee2e2;
+            border-radius: 4px;
+        }
+        
+        .results-grid {
+            display: grid;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .result-page {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .result-page-header {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .result-page-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #111827;
+            word-break: break-all;
+        }
+        
+        .processing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: #fef3c7;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            color: #92400e;
+        }
+        
+        .processing-indicator i {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .error-indicator {
+            padding: 1rem;
+            background: #fee2e2;
+            border-left: 4px solid #ef4444;
+            border-radius: 6px;
+            color: #991b1b;
+        }
+        
+        .success-indicator {
+            padding: 1rem;
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            border-radius: 6px;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Ad Analyzer</span>
+                    </div>
+                    <nav class="nav">
+                        <a href="/" class="nav-link">Single Analysis</a>
+                        <a href="/static/bulk_analysis.html" class="nav-link active">Bulk Analysis</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <h1 class="hero-title">Bulk Facebook Ad Analysis</h1>
+                    <p class="hero-subtitle">Upload a CSV or TXT file with multiple Facebook page URLs to analyze them all at once</p>
+                </section>
+
+                <!-- Upload Section -->
+                <section class="upload-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-upload"></i>
+                                Upload URLs File
+                            </h2>
+                            <p class="card-subtitle">Upload a CSV or TXT file containing Facebook page URLs (one per line)</p>
+                        </div>
+                        
+                        <div class="upload-area" id="uploadArea">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <h3>Drag & Drop your file here</h3>
+                            <p>or click to browse</p>
+                            <p style="font-size: 0.875rem; color: #6b7280; margin-top: 1rem;">
+                                Supported formats: CSV, TXT
+                            </p>
+                            <input type="file" id="fileInput" accept=".csv,.txt" style="display: none;">
+                        </div>
+
+                        <!-- URL List -->
+                        <div id="urlListContainer" style="display: none;">
+                            <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Detected URLs (<span id="urlCount">0</span>)</h3>
+                            <div class="url-list" id="urlList"></div>
+                        </div>
+
+                        <!-- Analysis Options -->
+                        <div id="analysisOptions" style="display: none; margin-top: 2rem;">
+                            <h3 style="margin-bottom: 1rem;">Analysis Options</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="bulkCountry" class="form-label">Country</label>
+                                    <select id="bulkCountry" class="form-select">
+                                        <option value="ALL">All Countries</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="bulkActiveStatus" class="form-label">Status</label>
+                                    <select id="bulkActiveStatus" class="form-select">
+                                        <option value="active">Active</option>
+                                        <option value="inactive">Inactive</option>
+                                        <option value="all">All</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary" id="startBulkAnalysis">
+                                <i class="fas fa-play"></i>
+                                <span>Start Bulk Analysis</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Results Section -->
+                <section id="bulkResultsSection" style="display: none;">
+                    <div class="card" style="margin-bottom: 2rem;">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-chart-bar"></i>
+                                Bulk Analysis Progress
+                            </h2>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <div class="summary-grid">
+                                <div class="summary-card">
+                                    <div class="summary-content">
+                                        <div class="summary-value" id="totalUrlsCount">0</div>
+                                        <div class="summary-label">Total URLs</div>
+                                    </div>
+                                </div>
+                                <div class="summary-card">
+                                    <div class="summary-content">
+                                        <div class="summary-value" id="successCount">0</div>
+                                        <div class="summary-label">Successful</div>
+                                    </div>
+                                </div>
+                                <div class="summary-card">
+                                    <div class="summary-content">
+                                        <div class="summary-value" id="failedCount">0</div>
+                                        <div class="summary-label">Failed</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Download Options -->
+                    <div class="card" id="downloadSection" style="margin-bottom: 2rem; display: none;">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <i class="fas fa-download"></i>
+                                Download Merged Results
+                            </h2>
+                            <p class="card-subtitle">Download all analysis results in a single file</p>
+                        </div>
+                        <div style="padding: 1.5rem;">
+                            <div class="form-row">
+                                <button class="btn btn-primary" id="downloadMergedJson">
+                                    <i class="fas fa-file-code"></i>
+                                    Download Merged JSON
+                                </button>
+                                <button class="btn btn-primary" id="downloadMergedExcel">
+                                    <i class="fas fa-file-excel"></i>
+                                    Download Merged Excel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Individual Results -->
+                    <div class="results-grid" id="individualResults"></div>
+                </section>
+            </div>
+        </main>
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <p>
+                        &copy; 2025 Facebook Ad Analyzer. Professional competitor intelligence tool.
+                        <br>
+                        Made by 
+                        <strong>
+                            <a href="https://zenithview.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                ZenithView LTD
+                            </a>
+                        </strong>.
+                    </p>
+                </div>
+            </footer>
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p id="loadingText">Processing...</p>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/bulk_analysis.js?v=3"></script>
+</body>
+</html>

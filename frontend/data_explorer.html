@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Explorer - Facebook Ad Analyzer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css">
+    <link rel="stylesheet" href="/static/data_explorer.css?v=12">
+</head>
+<body class="data-explorer light-mode">
+    <div class="explorer-container">
+        <!-- Top Toolbar -->
+        <div class="explorer-toolbar">
+            <div class="toolbar-section">
+                <button type="button" class="btn-icon" id="backBtn" title="Back to analysis">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h1 class="toolbar-title">Data Explorer</h1>
+            </div>
+
+            <div class="toolbar-section toolbar-center">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Search all columns..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="toolbar-section toolbar-right">
+                <div class="toolbar-controls">
+                    <div class="control-group">
+                        <label for="pageSizeSelector">Rows:</label>
+                        <select id="pageSizeSelector" class="control-select">
+                            <option value="25">25</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                            <option value="250">250</option>
+                            <option value="all">All</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="btn-secondary" id="resetFiltersBtn" title="Clear all filters and search">
+                        <i class="fas fa-filter-circle-xmark"></i>
+                        Reset
+                    </button>
+
+                    <button type="button" class="btn-icon" id="themToggleBtn" title="Toggle dark/light mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Info Bar -->
+        <div class="grid-info-bar">
+            <span id="gridInfo">Loading data...</span>
+            <span id="selectionInfo" style="display: none;">
+                <span id="selectedCount">0</span> row(s) selected
+            </span>
+        </div>
+
+        <!-- Main Grid Container -->
+        <div id="dataGrid" class="data-grid-full"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
+    <script src="/static/data_explorer.js?v=4"></script>
+</body>
+</html>

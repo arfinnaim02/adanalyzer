@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Dashboard - Facebook Ad Analyzer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css?v=2">
+    <link rel="stylesheet" href="/static/dashboard.css?v=2">
+    <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fab fa-facebook-f"></i>
+                        <span>Ad Analyzer</span>
+                    </div>
+                    <nav class="nav">
+                        <a href="/" class="nav-link">Single Analysis</a>
+                        <a href="/static/bulk_analysis.html" class="nav-link">Bulk Analysis</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Back Button & Title -->
+                <div class="dashboard-header">
+                    <button type="button" class="btn-back" id="backBtn">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Analysis
+                    </button>
+                    <div class="dashboard-title">
+                        <h1 id="pageTitle">Analysis Dashboard</h1>
+                        <p id="pageSubtitle">Comprehensive ad strategy insights</p>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <section class="kpi-section">
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Page Name</div>
+                            <div class="kpi-value" id="pageName">-</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Page Likes</div>
+                            <div class="kpi-value" id="pageLikes">-</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Total Ads</div>
+                            <div class="kpi-value" id="totalAds">-</div>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="kpi-content">
+                            <div class="kpi-label">Active Ads</div>
+                            <div class="kpi-value" id="activeAds">-</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Grid -->
+                <section class="charts-section">
+                    <!-- Row 1: Ad Type & Platform Distribution -->
+                    <div class="chart-row">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Ad Type Distribution</h3>
+                                <p>Breakdown of ad types used</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="adTypeChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Platform Distribution</h3>
+                                <p>Where ads are running</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="platformChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: Ad Copy Language & CTA Analysis -->
+                    <div class="chart-row">
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>Ad Copy Language</h3>
+                                <p>Language distribution in ad copy</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="adCopyLanguageChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="chart-card">
+                            <div class="chart-header">
+                                <h3>CTA Analysis</h3>
+                                <p>Call-to-action usage by percentage</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="ctaChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Data Preview Section -->
+                <section class="preview-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-table"></i>
+                                Data Preview
+                            </h3>
+                            <p class="card-subtitle">First 6 rows of extracted ad data</p>
+                        </div>
+                        <div class="table-container">
+                            <div class="table-info">
+                                <span id="previewInfo">Run an analysis to see the first few rows of data.</span>
+                            </div>
+                            <div class="table-wrapper">
+                                <table id="previewTable" class="data-table">
+                                    <thead id="previewHead"></thead>
+                                    <tbody id="previewBody"></tbody>
+                                </table>
+                            </div>
+                            <div class="preview-actions">
+                                <button type="button" class="btn btn-primary" id="expandDataGridBtn" disabled>
+                                    <i class="fas fa-expand"></i>
+                                    Open Data Explorer
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Export Section -->
+                <section class="export-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-download"></i>
+                                Export Data
+                            </h3>
+                            <p class="card-subtitle">Download analysis results in your preferred format</p>
+                        </div>
+                        <div class="export-content">
+                            <div class="column-selector">
+                                <div class="selector-header">
+                                    <h4>Select Columns to Export</h4>
+                                    <div class="selector-actions">
+                                        <button type="button" class="btn btn-sm btn-secondary" id="selectAllBtn">
+                                            <i class="fas fa-check-square"></i>
+                                            Select All
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-secondary" id="deselectAllBtn">
+                                            <i class="fas fa-square"></i>
+                                            Deselect All
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="columns-grid" id="columnsGrid"></div>
+                            </div>
+
+                            <div class="export-buttons">
+                                <button type="button" class="btn btn-primary" id="exportExcelBtn">
+                                    <i class="fas fa-file-excel"></i>
+                                    Export to Excel
+                                </button>
+                                <button type="button" class="btn btn-primary" id="exportCsvBtn">
+                                    <i class="fas fa-file-csv"></i>
+                                    Export to CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- JSON Data Section -->
+                <section class="json-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">
+                                <i class="fas fa-code"></i>
+                                Raw JSON Data
+                            </h3>
+                            <p class="card-subtitle">Complete analysis data in JSON format</p>
+                        </div>
+                        <div class="json-container">
+                            <div class="json-actions">
+                                <button type="button" class="btn btn-secondary" id="copyJsonBtn">
+                                    <i class="fas fa-copy"></i>
+                                    Copy JSON
+                                </button>
+                            </div>
+                            <pre id="jsonData" class="json-viewer"></pre>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="container">
+                    <p>
+                        &copy; 2025 Facebook Ad Analyzer. Professional competitor intelligence tool.
+                        <br>
+                        Made by 
+                        <strong>
+                            <a href="https://zenithview.vercel.app/" target="_blank" rel="noopener noreferrer">
+                                ZenithView LTD
+                            </a>
+                        </strong>.
+                    </p>
+                </div>
+            </footer>
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Loading Dashboard...</h3>
+                <p>Preparing your analysis</p>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="/static/dashboard.js?v=4"></script>
+
+</body>
+</html>
