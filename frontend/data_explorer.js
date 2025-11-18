@@ -4,7 +4,11 @@ let fullData = [];
 let currentTheme = localStorage.getItem('explorerTheme') || 'light-mode';
 let selectedRows = new Set();
 let globalSearchActive = false;
-
+// ✅ ADD THIS:
+const API_BASE_URL =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : 'https://ad-analyzer-g1au.onrender.com';
 // DOM elements
 const gridElement = document.getElementById('dataGrid');
 const globalSearchInput = document.getElementById('globalSearch');
