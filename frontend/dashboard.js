@@ -636,7 +636,8 @@ function openDataExplorer() {
     }
     const dataKey = `explorer_data_${Date.now()}`;
     sessionStorage.setItem(dataKey, JSON.stringify(fullAdsData));
-    window.location.href = `static/data_explorer.html?data=${dataKey}`;
+    // PATH FIX: data_explorer.html is in same folder (no "static/")
+    window.location.href = `data_explorer.html?data=${dataKey}`;
 }
 
 function goBack() {
