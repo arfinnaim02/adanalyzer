@@ -6,7 +6,11 @@ let platformChart = null;
 let adCopyLanguageChart = null;
 let ctaChart = null;
 let pageUrl = null; // NEW
-
+// ✅ ADD THIS:
+const API_BASE_URL =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : 'https://ad-analyzer-g1au.onrender.com';
 // DOM elements
 const backBtn = document.getElementById('backBtn');
 const pageTitle = document.getElementById('pageTitle');
@@ -498,7 +502,7 @@ async function exportToExcel() {
     try {
         // If we have an analysis_id, use the API endpoint
         if (currentAnalysisId) {
-            const response = await fetch('/api/export/excel', {
+            const response = await fetch(`${API_BASE_URL}/api/export/excel`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
@@ -567,7 +571,7 @@ async function exportToCsv() {
     try {
         // If we have an analysis_id, use the API endpoint
         if (currentAnalysisId) {
-            const response = await fetch('/api/export/csv', {
+            const response = await fetch(`${API_BASE_URL}/api/export/csv`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
