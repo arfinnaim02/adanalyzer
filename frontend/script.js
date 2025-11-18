@@ -133,7 +133,7 @@ async function handleAnalysis(event) {
         }
         
         const data = await response.json();
-                // ✅ Save the page URL the user entered
+        // ✅ Save the page URL the user entered
         sessionStorage.setItem('pageUrl', requestData.page_url);
         currentAnalysisId = data.analysis_id;
         currentAnalysisData = data;
@@ -167,8 +167,8 @@ function displayResults(data) {
     sessionStorage.setItem('analysisData', JSON.stringify(data));
     currentAnalysisId = data.analysis_id;
     
-    // Redirect to dashboard
-    window.location.href = 'static/analysis_dashboard.html';
+    // Redirect to dashboard (file is in the same folder as index.html)
+    window.location.href = 'analysis_dashboard.html';
 }
 
 function renderPreviewTable(rows = []) {
@@ -234,9 +234,9 @@ function openDataGridModal() {
     }
     const dataKey = `explorer_data_${Date.now()}`;
     sessionStorage.setItem(dataKey, JSON.stringify(fullAdsData));
-    window.location.href = `static/data_explorer.html?data=${dataKey}`;
+    // ✅ data_explorer.html is also in the same folder now
+    window.location.href = `data_explorer.html?data=${dataKey}`;
 }
-
 
 // Create charts
 function createCharts(summary) {
