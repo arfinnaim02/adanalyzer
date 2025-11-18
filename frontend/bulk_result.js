@@ -54,7 +54,7 @@ function openDataExplorer() {
     }
     const dataKey = `explorer_data_${Date.now()}`;
     sessionStorage.setItem(dataKey, JSON.stringify(window.currentAdsData));
-    window.location.href = `/static/data_explorer.html?data=${dataKey}`;
+    window.location.href = `static/data_explorer.html?data=${dataKey}`;
 }
 
 // Display results
@@ -69,7 +69,7 @@ function displayResults(data) {
     
     // Redirect to dashboard
     setTimeout(() => {
-        window.location.href = '/static/analysis_dashboard.html';
+        window.location.href = 'static/analysis_dashboard.html';
     }, 100);
 }
 
