@@ -49,7 +49,7 @@ async function loadCountries() {
             return;
         }
         
-        const response = await fetch('/api/options');
+        const response = await fetch(`${API_BASE_URL}/api/options`);
         const data = await response.json();
         
         countrySelect.innerHTML = '';
@@ -123,7 +123,7 @@ async function handleAnalysis(event) {
     setButtonLoading(true);
     
     try {
-        const response = await fetch('/api/analyze', {
+        const response = await fetch(`${API_BASE_URL}/api/analyze`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -366,7 +366,7 @@ async function loadColumnSelector() {
     if (!currentAnalysisId) return;
     
     try {
-        const response = await fetch(`/api/analysis/${currentAnalysisId}/columns`);
+        const response = await fetch(`${API_BASE_URL}/api/analysis/${currentAnalysisId}/columns`);
         const data = await response.json();
         
         const columnList = document.getElementById('columnList');
@@ -421,7 +421,7 @@ async function exportToExcel() {
     }
     
     try {
-        const response = await fetch('/api/export/excel', {
+        const response = await fetch(`${API_BASE_URL}/api/export/excel`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -478,7 +478,7 @@ async function exportToCsv() {
     }
     
     try {
-        const response = await fetch('/api/export/csv', {
+        const response = await fetch(`${API_BASE_URL}/api/export/csv`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
