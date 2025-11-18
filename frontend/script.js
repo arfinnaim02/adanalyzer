@@ -16,7 +16,11 @@ const globalSearchFilter = function(data, filterParams) {
         return value.toString().toLowerCase().includes(lowered);
     });
 };
-
+// ✅ ADD THIS:
+const API_BASE_URL =
+  window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:8000'
+    : 'https://ad-analyzer-g1au.onrender.com';
 // DOM elements
 const analysisForm = document.getElementById('analysisForm');
 const analyzeBtn = document.getElementById('analyzeBtn');
