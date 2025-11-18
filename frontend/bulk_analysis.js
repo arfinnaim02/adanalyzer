@@ -333,7 +333,7 @@ function openResultInNewWindow(resultIndex) {
     sessionStorage.setItem(storageKey, JSON.stringify(result));
     
     // Open in new tab with storage key
-    const url = `static/bulk_result.html?key=${storageKey}`;
+    const url = `bulk_result.html?key=${storageKey}`;
     window.open(url, '_blank');
 }
 
