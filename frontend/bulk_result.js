@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', function() {
             const storedData = sessionStorage.getItem(storageKey);
             if (storedData) {
                 currentAnalysisData = JSON.parse(storedData);
+                // optional: keep ads data accessible for data explorer
+                window.currentAdsData = currentAnalysisData.ads_data || [];
+
                 displayResults(currentAnalysisData);
                 // Clean up storage after loading
                 sessionStorage.removeItem(storageKey);
@@ -54,7 +57,8 @@ function openDataExplorer() {
     }
     const dataKey = `explorer_data_${Date.now()}`;
     sessionStorage.setItem(dataKey, JSON.stringify(window.currentAdsData));
-    window.location.href = `static/data_explorer.html?data=${dataKey}`;
+    // PATH FIX: data_explorer.html is in the same folder, no "static/"
+    window.location.href = `data_explorer.html?data=${dataKey}`;
 }
 
 // Display results
@@ -63,16 +67,29 @@ function displayResults(data) {
         showToast('No analysis data available', 'error');
         return;
     }
+
+    // Store page URL for the dashboard Page Name card
+    const url =
+        (data.page_url || '') ||
+        (data.analysis_summary && (data.analysis_summary.page_url || data.analysis_summary.page_link)) ||
+        '';
+
+    if (url) {
+        sessionStorage.setItem('pageUrl', url);
+    } else {
+        sessionStorage.removeItem('pageUrl');
+    }
     
     // Store analysis data in sessionStorage and redirect to dashboard
     sessionStorage.setItem('analysisData', JSON.stringify(data));
     
-    // Redirect to dashboard
+    // PATH FIX: go to analysis_dashboard.html in same folder
     setTimeout(() => {
-        window.location.href = 'static/analysis_dashboard.html';
+        window.location.href = 'analysis_dashboard.html';
     }, 100);
 }
 
+// (charts + helpers are kept, though in this flow you redirect quickly)
 // Create charts
 function createCharts(summary) {
     // Ad Type Chart
