@@ -6,7 +6,8 @@
     <title>Facebook Ad Analyzer - Competitor Intelligence</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="static/styles.css?v=2">
+    <!-- styles.css is now directly in frontend/, not in static/ -->
+    <link rel="stylesheet" href="styles.css?v=2">
     <link rel="stylesheet" href="https://unpkg.com/tabulator-tables@5.5.2/dist/css/tabulator.min.css">
 </head>
 <body>
@@ -21,7 +22,8 @@
                     </div>
                     <nav class="nav">
                         <a href="/" class="nav-link active">Single Analysis</a>
-                        <a href="static/bulk_analysis.html" class="nav-link">Bulk Analysis</a>
+                        <!-- bulk_analysis.html is also directly in frontend/ -->
+                        <a href="bulk_analysis.html" class="nav-link">Bulk Analysis</a>
                     </nav>
                 </div>
             </div>
@@ -310,6 +312,7 @@
     <!-- Scripts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://unpkg.com/tabulator-tables@5.5.2/dist/js/tabulator.min.js"></script>
-    <script src="static/script.js?v=7"></script>
+    <!-- script.js is also directly in frontend/ -->
+    <script src="script.js?v=7"></script>
 </body>
 </html>
