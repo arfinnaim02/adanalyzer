@@ -168,7 +168,7 @@ function displayResults(data) {
     currentAnalysisId = data.analysis_id;
     
     // Redirect to dashboard
-    window.location.href = '/static/analysis_dashboard.html';
+    window.location.href = 'static/analysis_dashboard.html';
 }
 
 function renderPreviewTable(rows = []) {
@@ -234,7 +234,7 @@ function openDataGridModal() {
     }
     const dataKey = `explorer_data_${Date.now()}`;
     sessionStorage.setItem(dataKey, JSON.stringify(fullAdsData));
-    window.location.href = `/static/data_explorer.html?data=${dataKey}`;
+    window.location.href = `static/data_explorer.html?data=${dataKey}`;
 }
 
 
